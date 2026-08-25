@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-station-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: weather-station-1}
+  template:
+    metadata:
+      labels: {app: weather-station-1}
+    spec:
+      containers:
+        - name: weather-station
+          image: weather-station:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: STATION_ID, value: "1"}
+            - {name: KAFKA_BOOTSTRAP, value: "kafka:9092"}
+            - {name: KAFKA_TOPIC, value: "weather-readings"}
+            - {name: EMIT_INTERVAL_MS, value: "1000"}
